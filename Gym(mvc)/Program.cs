@@ -1,3 +1,7 @@
+using Gym_mvc_.Contexts;
+using Gym_mvc_.Repositoires.Classes;
+using Gym_mvc_.Repositoires.Interfaces;
+using Microsoft.EntityFrameworkCore;
 namespace Gym_mvc_
 {
     public class Program
@@ -8,6 +12,15 @@ namespace Gym_mvc_
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDBContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+
 
             var app = builder.Build();
 
@@ -29,6 +42,7 @@ namespace Gym_mvc_
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+
 
             app.Run();
         }

@@ -7,11 +7,14 @@ namespace Gym_mvc_.Contexts
     public class GymDBContext:DbContext
     {
 
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDBContext(DbContextOptions<GymDBContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=true;TrustServerCertificate=true");
+
         }
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=true;TrustServerCertificate=true");
+        //}
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -13,7 +13,7 @@
 
         public bool IsActive { get; set; }
 
-        public ICollection<Membership> Memberships { get; set; } = new HashSet<Membership>();
+        public ICollection<Membership> PlanSubscriptions { get; set; } = new List<Membership>();
 
 
 

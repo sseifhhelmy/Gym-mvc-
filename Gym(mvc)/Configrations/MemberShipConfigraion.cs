@@ -10,7 +10,7 @@ namespace Gym_mvc_.Configrations
         {
             builder.HasKey(m => m.Id);
             builder.Property(x => x.CreatedAt).HasDefaultValueSql("GetDate()");
-            builder.HasOne(m => m.Plan).WithMany(p => p.Memberships).HasForeignKey(m => m.PlanId).OnDelete(DeleteBehavior.Restrict);
+            builder.HasOne(m => m.Plan).WithMany(p => p.PlanSubscriptions).HasForeignKey(m => m.PlanId).OnDelete(DeleteBehavior.Restrict);
 
         }
     }
