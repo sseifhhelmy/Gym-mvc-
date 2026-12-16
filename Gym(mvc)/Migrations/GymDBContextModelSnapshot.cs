@@ -47,7 +47,7 @@ namespace Gym_mvc_.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("Ginder")
+                    b.Property<int>("Gender")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -252,7 +252,7 @@ namespace Gym_mvc_.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("Ginder")
+                    b.Property<int>("Gender")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("HireDate")
@@ -317,7 +317,7 @@ namespace Gym_mvc_.Migrations
                         .IsRequired();
 
                     b.HasOne("Gym_mvc_.Entities.Plan", "Plan")
-                        .WithMany("Memberships")
+                        .WithMany("PlanSubscriptions")
                         .HasForeignKey("PlanId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -345,7 +345,7 @@ namespace Gym_mvc_.Migrations
 
             modelBuilder.Entity("Gym_mvc_.Entities.Plan", b =>
                 {
-                    b.Navigation("Memberships");
+                    b.Navigation("PlanSubscriptions");
                 });
 
             modelBuilder.Entity("Gym_mvc_.Entities.Trainer", b =>

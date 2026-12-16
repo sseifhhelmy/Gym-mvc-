@@ -53,7 +53,7 @@
 
                     <div class="nav-label">People</div>
 
-                    <a class="nav-link-r" href="#">
+                    <a class="nav-link-r" asp-controller="Member" asp-action="Index">
                         <i class="bi bi-people"></i> Members
                     </a>
 
@@ -141,8 +141,11 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/assets/js/site.js"></script>
+    
+    
 
-    @await RenderSectionAsync("Scripts", required: false)
+    @* @await RenderSectionAsync("Scripts", required: false) *@
+    @await RenderSectionAsync("JSValidation", required: false)
 
 </body>
 

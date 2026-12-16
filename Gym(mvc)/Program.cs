@@ -1,6 +1,9 @@
 using Gym_mvc_.Contexts;
+using Gym_mvc_.Profiles;
 using Gym_mvc_.Repositoires.Classes;
 using Gym_mvc_.Repositoires.Interfaces;
+using Gym_mvc_.Services.Classes;
+using Gym_mvc_.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 namespace Gym_mvc_
 {
@@ -20,6 +23,17 @@ namespace Gym_mvc_
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
+
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddAutoMapper(opt =>
+            {
+                opt.AddProfile(new MappingProfile());
+            });
 
 
             var app = builder.Build();

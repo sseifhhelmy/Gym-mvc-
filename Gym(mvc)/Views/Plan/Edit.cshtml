@@ -1,4 +1,4 @@
-﻿@model Gym_mvc_.Entities.Plan
+﻿@model UpdatePlanViewModel
 
 <div class="page-head">
     <div>
@@ -7,7 +7,7 @@
     </div>
 </div>
 
-<form asp-action="Edit" method="post" class="card-r form-card">
+<form asp-controller="Plan" asp-action="Edit" method="post" class="card-r form-card">
 
     <div class="form-section">
         <div class="form-grid">
@@ -22,6 +22,7 @@
                     <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
                     <span class="addon">EGP</span>
                 </div>
+                <span asp-validation-for="Price"></span>
             </div>
             <div class="field">
                 <label asp-for="DurationInDays"></label>
@@ -34,6 +35,7 @@
             <div class="field full">
                 <label asp-for="Description"></label>
                 <textarea asp-for="Description" class="input-r" rows="4"></textarea>
+                <span asp-validation-for="Description"></span>
             </div>
         </div>
     </div>
@@ -43,4 +45,9 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
     <div asp-validation-summary="ModelOnly"> </div>
+
 </form>
+@section JSValidation {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

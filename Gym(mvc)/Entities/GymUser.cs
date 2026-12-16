@@ -10,7 +10,7 @@ namespace Gym_mvc_.Entities
 
         public DateOnly DateOfBirth { get; set; } = default!;
 
-        public Gender Ginder { get; set; }
+        public Gender Gender { get; set; }
 
         public Address Address { get; set; } = default!;
 
