@@ -4,6 +4,7 @@ using Gym_mvc_.ViewModels.Members;
 using Gym_mvc_.ViewModels.Membership;
 using Gym_mvc_.Views.Membership;
 using Gym_mvc_.ViewModels.Sessions;
+using Gym_mvc_.ViewModels.Trainers;
 
 namespace Gym_mvc_.Profiles
 {
@@ -14,6 +15,39 @@ namespace Gym_mvc_.Profiles
             MapMember();
             MapMemberships();
             MapSessions();
+            MapTrainers();
+        }
+
+        private void MapTrainers()
+        {
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(d => d.Gender, o => o.MapFrom(s => s.Gender.ToString()))
+                .ForMember(d => d.DateOfBirth, o => o.MapFrom(s => s.DateOfBirth.ToString("d MMM yyyy")))
+                .ForMember(d => d.Address, o => o.MapFrom(s => $"{s.Address.BuildingNumber} - {s.Address.Street} - {s.Address.City}"))
+                .ForMember(d => d.Specialties, o => o.MapFrom(s => s.Specialties.ToString()));
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(d => d.HireDate, o => o.Ignore())
+                .ForMember(d => d.Address, o => o.MapFrom(s => new Address
+                {
+                    BuildingNumber = s.BuildingNumber,
+                    Street = s.Street,
+                    City = s.City
+                }));
+
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+                .ForMember(d => d.BuildingNumber, o => o.MapFrom(s => s.Address.BuildingNumber))
+                .ForMember(d => d.Street, o => o.MapFrom(s => s.Address.Street))
+                .ForMember(d => d.City, o => o.MapFrom(s => s.Address.City));
+
+            CreateMap<TrainerToUpdateViewModel, Trainer>()
+                .ForMember(d => d.Name, o => o.Ignore())
+                .AfterMap((s, d) =>
+                {
+                    d.Address.BuildingNumber = s.BuildingNumber;
+                    d.Address.Street = s.Street;
+                    d.Address.City = s.City;
+                });
         }
 
         private void MapSessions()
