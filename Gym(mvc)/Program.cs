@@ -28,7 +28,11 @@ namespace Gym_mvc_
 
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
 
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
             builder.Services.AddScoped<IMemberService, MemberService>();
+
+            builder.Services.AddScoped<IMembershipService, MemberShipService>();
 
             builder.Services.AddAutoMapper(opt =>
             {

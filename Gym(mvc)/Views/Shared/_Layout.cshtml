@@ -71,7 +71,7 @@
                         <i class="bi bi-tags"></i> Plans
                     </a>
 
-                    <a class="nav-link-r" href="#">
+                    <a class="nav-link-r" asp-controller="Membership">
                         <i class="bi bi-card-checklist"></i> Memberships
                     </a>
 
@@ -144,7 +144,7 @@
     
     
 
-    @* @await RenderSectionAsync("Scripts", required: false) *@
+    @await RenderSectionAsync("Scripts", required: false) 
     @await RenderSectionAsync("JSValidation", required: false)
 
 </body>

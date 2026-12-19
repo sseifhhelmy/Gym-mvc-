@@ -4,9 +4,11 @@ using System.Linq.Expressions;
 
 namespace Gym_mvc_.Repositoires.Interfaces
 {
-    public interface IMembershipRepository
+    public interface IMembershipRepository : IGenericRepository<Membership>
     {
 
-        Task<bool> AnyAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default);
+        Task<List<Membership>> GetAllMemberShipWithMemberAndPlanAsync(Expression<Func<Membership, bool>>? predicate =  null, CancellationToken ct = default);
+
+
     }
 }
