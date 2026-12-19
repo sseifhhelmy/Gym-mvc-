@@ -11,7 +11,7 @@
     </div>
 </div>
 
-<form asp-action="Edit" method="post" class="card-r form-card">
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="card-r form-card">
     <input type="hidden" asp-for="Name" />
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
 
@@ -51,6 +51,16 @@
                 <input asp-for="City" class="input-r" />
                 <span asp-validation-for="City" class="field-error"></span>
             </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Photo</h2>
+        <p class="form-section-hint">Leave empty to keep the current photo. JPG, JPEG or PNG up to 5 MB.</p>
+        <div class="field full">
+            <label asp-for="PhotoFile"></label>
+            <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="input-r" />
+            <span asp-validation-for="PhotoFile" class="field-error"></span>
         </div>
     </div>
 

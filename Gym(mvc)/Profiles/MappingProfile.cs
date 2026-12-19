@@ -1,7 +1,9 @@
 ﻿using AutoMapper;
 using Gym_mvc_.Entities;
 using Gym_mvc_.ViewModels.Members;
+using Gym_mvc_.ViewModels.Membership;
 using Gym_mvc_.Views.Membership;
+using Gym_mvc_.ViewModels.Sessions;
 
 namespace Gym_mvc_.Profiles
 {
@@ -11,6 +13,17 @@ namespace Gym_mvc_.Profiles
         {
             MapMember();
             MapMemberships();
+            MapSessions();
+        }
+
+        private void MapSessions()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(d => d.TrainerName, o => o.MapFrom(s => s.Trainer.Name));
+            CreateMap<CreateSessionViewModel, Session>();
+            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap<UpdateSessionViewModel, Session>();
+            CreateMap<Trainer, TrainerSelectListViewModel>();
         }
 
         private void MapMember()
@@ -19,7 +32,9 @@ namespace Gym_mvc_.Profiles
                 .ForMember(dest => dest.Gender,
                     opt => opt.MapFrom(src => src.Gender.ToString()))
                 .ForMember(dest => dest.PhoneNumber,
-                    opt => opt.MapFrom(src => src.Phone));
+                    opt => opt.MapFrom(src => src.Phone))
+                .ForMember(dest => dest.HasPhoto,
+                    opt => opt.MapFrom(src => !string.IsNullOrEmpty(src.Photo)));
 
             CreateMap<Members, MemberDetailsViewModel>()
                 .ForMember(dest => dest.PhoneNumber,
@@ -49,6 +64,7 @@ namespace Gym_mvc_.Profiles
 
 
             CreateMap<CreateMemberViewModel, Members>()
+                .ForMember(dest => dest.Photo, opt => opt.Ignore())
                 .ForMember(dest => dest.Phone,
                     opt => opt.MapFrom(src => src.Phone))
                 .ForMember(dest => dest.Address,
@@ -62,6 +78,7 @@ namespace Gym_mvc_.Profiles
 
 
             CreateMap<Members, UpdateMemberViewModel>()
+    .ForMember(dest => dest.PhotoFile, opt => opt.Ignore())
     .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
     .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
     .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street));
@@ -70,6 +87,7 @@ namespace Gym_mvc_.Profiles
 
             CreateMap<UpdateMemberViewModel, Members>()
     .ForMember(dest => dest.Name, opt => opt.Ignore())
+    .ForMember(dest => dest.Photo, opt => opt.Ignore())
     .AfterMap((src, dest) =>
     {
         dest.Address.BuildingNumber = src.BuildingNumber;
@@ -87,6 +105,9 @@ namespace Gym_mvc_.Profiles
                     opt => opt.MapFrom(src => src.Member.Name))
                 .ForMember(dest => dest.PlanName,
                     opt => opt.MapFrom(src => src.Plan.Name));
+
+            CreateMap<Members, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
         }
     }
 }

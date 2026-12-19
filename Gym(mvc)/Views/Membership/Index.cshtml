@@ -64,7 +64,7 @@
                         <tr data-search-item>
                             <td>
                                 <div class="person">
-                                    <img class="avatar" src="@Url.Action("Picture", "Member", new { id = item.MemberId })" alt="" loading="lazy" onerror="this.onerror=null;this.src='@Url.Content("~/images/default-avatar.png")'" />
+                                    <img class="avatar" src="@Url.Action("Picture", "Member", new { id = item.MemberId })" alt="" loading="lazy" onerror="this.onerror=null;this.src='@Url.Content("~/assets/images/default-avatar.png")'" />
                                     <a class="person-name" asp-controller="Member" asp-action="Details" asp-route-id="@item.MemberId">@item.MemberName</a>
                                 </div>
                             </td>
@@ -90,7 +90,7 @@
                             {
                                 <td class="actions">
                                     <form asp-action="Cancel" method="post" data-confirm="Cancel @item.MemberName's @item.PlanName membership?">
-                                        <input type="hidden" name="memberId" value="@item.MemberId" />
+                                        <input type="hidden" name="id" value="@item.Id" />
                                         <button type="submit" class="btn-r btn-soft-danger btn-sm-r"><i class="bi bi-x-circle"></i> Cancel</button>
                                     </form>
                                 </td>

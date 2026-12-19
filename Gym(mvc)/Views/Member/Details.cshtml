@@ -4,7 +4,7 @@
 }
 <div class="card-r" style="margin-bottom:18px">
     <div class="profile-head">
-        <img class="avatar avatar-lg" src="~/images/default-avatar.png" />
+        <img class="avatar avatar-lg" src="@Url.Action("Picture", "Member", new { id = Model.Id })" alt="@Model.Name" />
         <div>
             <h2>@Model.Name</h2>
             @if (Model.MemberShipStatus is not null)
@@ -28,6 +28,15 @@
             <a class="btn-r btn-soft-danger" asp-action="Delete" asp-route-id="@Model.Id"><i class="bi bi-trash3"></i> Delete</a>
         </div>
     </div>
+
+    @if (Model.PlanName is not null)
+    {
+        <div style="grid-column:1/-1">
+            <a class="btn-r btn-primary-r" asp-controller="Membership" asp-action="Create" asp-route-memberId="@Model.Id">
+                <i class="bi bi-arrow-repeat"></i> Renew membership
+            </a>
+        </div>
+    }
 </div>
 
 <div class="details-layout">

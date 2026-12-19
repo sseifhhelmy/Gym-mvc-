@@ -9,7 +9,7 @@ namespace Gym_mvc_
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +33,9 @@ namespace Gym_mvc_
             builder.Services.AddScoped<IMemberService, MemberService>();
 
             builder.Services.AddScoped<IMembershipService, MemberShipService>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
 
             builder.Services.AddAutoMapper(opt =>
             {
@@ -40,7 +43,10 @@ namespace Gym_mvc_
             });
 
 
+
+
             var app = builder.Build();
+            await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

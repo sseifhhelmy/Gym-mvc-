@@ -15,6 +15,8 @@ namespace Gym_mvc_.Services.Interfaces
         Task<bool> UpdateMemberDetailsAsync(int id, UpdateMemberViewModel model, CancellationToken ct = default!); 
 
         Task<bool> RemoveMemberAsync(int memberId, CancellationToken ct = default!);
+
+        Task<(Stream Stream, string ContentType)?> GetPhotoAsync(int memberId, CancellationToken ct = default);
     }
 
 

@@ -11,10 +11,10 @@ namespace Gym_mvc_.Repositoires.Classes
 {
     public class MembershipRepository : GenericRepository<Membership>, IMembershipRepository
     {
-        private readonly GymDBContext _dbContext;
+
         public MembershipRepository(GymDBContext dbContext):base(dbContext)
         {
-            _dbContext = dbContext;
+
         }
 
         public async Task<List<Membership>> GetAllMemberShipWithMemberAndPlanAsync(Expression<Func<Membership, bool>>? predicate = null, CancellationToken ct = default)
@@ -27,6 +27,14 @@ namespace Gym_mvc_.Repositoires.Classes
             }
 
             return await query.OrderBy(m => m .StartDate).ToListAsync(ct);
+        }
+
+        public Task<Membership?> GetLatestForMemberAsync(int memberId, bool tracking = false, CancellationToken ct = default)
+        {
+            IQueryable<Membership> query = tracking ? _set : _set.AsNoTracking();
+            return query.Where(m => m.MemberId == memberId)
+                .OrderByDescending(m => m.EndDate)
+                .FirstOrDefaultAsync(ct);
         }
     }
 }

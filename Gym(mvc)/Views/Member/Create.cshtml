@@ -12,7 +12,7 @@
     </div>
 </div>
 
-<form asp-action="Create" method="post" class="card-r form-card">
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card-r form-card">
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
     <div class="form-section">
         <h2 class="form-section-title">Personal info</h2>
@@ -68,6 +68,16 @@
                 <input asp-for="City" class="input-r" />
                 <span asp-validation-for="City" class="field-error"></span>
             </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Photo</h2>
+        <p class="form-section-hint">Optional JPG, JPEG or PNG image. Maximum size 5 MB.</p>
+        <div class="field full">
+            <label asp-for="PhotoFile"></label>
+            <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="input-r" />
+            <span asp-validation-for="PhotoFile" class="field-error"></span>
         </div>
     </div>
 

@@ -55,6 +55,7 @@ namespace Gym_mvc_.Controllers
             if (!result)
             {
                 ModelState.AddModelError(string.Empty, "A member with the same email or phone number already exists or is not old enough.");
+                return View(model);
             }
             TempData["SuccessMessage"] = "Member created successfully";
             return RedirectToAction(nameof(Index));
@@ -62,6 +63,15 @@ namespace Gym_mvc_.Controllers
 
 
 
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id, CancellationToken ct)
+        {
+            var file = await _memberService.GetPhotoAsync(id, ct);
+            return file is null
+                ? Redirect(Url.Content("~/assets/images/default-avatar.png"))
+                : File(file.Value.Stream, file.Value.ContentType);
         }
 
         [HttpGet]
